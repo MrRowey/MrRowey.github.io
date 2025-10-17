@@ -1,15 +1,124 @@
+# Site Information
 title: "Josh Rowey"
 description: "Primary School ICT Technician | Tech Enthusiast | Open Source Contributor"
+author: "Josh Rowey"
+email: "your.email@example.com"  # Update with your actual email
 baseurl: ""  # Leave this empty if this is the root of the site
-url: "https://mrrowey.github.io"  # Change this to your GitHub Pages URL if different
+url: "https://mrrowey.github.io"
 
+# Build settings
+markdown: kramdown
+highlighter: rouge
+incremental: false
+permalink: /:categories/:year/:month/:day/:title:output_ext
+
+# Plugins (GitHub Pages compatible)
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+  - jekyll-paginate
+  - jekyll-redirect-from
+
+# Pagination
+paginate: 10
+paginate_path: "/blog/page:num/"
+
+# Social Media & Contact
+social:
+  github: MrRowey
+  linkedin: # Add your LinkedIn username
+  twitter: # Add your Twitter handle
+  email: # your.email@example.com
+
+# SEO Settings
+lang: en_GB
+timezone: Europe/London  # UK timezone
+logo: /assets/images/logo.png  # Add if you have a logo
+image: /assets/images/bannerImage.png  # Default image for social sharing
+
+# Collections
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+  posts:
+    output: true
+    permalink: /blog/:year/:month/:day/:title/
+
+# Default front matter
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      author: "Josh Rowey"
+      show_date: true
+      comments: true
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "project"
+  - scope:
+      path: ""
+    values:
+      layout: "default"
+      image: /assets/images/bannerImage.png
+
+# Sass configuration
+sass:
+  sass_dir: _sass
+  style: compressed
+
+# Exclude files from processing
 exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
   - LICENSE.txt
   - .gitignore
-  - .github/workflows/ci.yml
-  - assets/css/components  # This directory is not needed if you're using SCSS
+  - .github/
+  - node_modules/
+  - vendor/
+  - package*.json
+  - assets/css/base/
+  - assets/css/components/
+  - assets/css/layout/
 
-# Additional settings as required
+# Include files in processing (if needed)
+include:
+  - .htaccess
+  - _pages
+
+# GitHub Pages specific settings
+github: [metadata]
+
+# Site navigation
+navigation:
+  - title: Home
+    url: /
+  - title: About
+    url: /about
+  - title: Projects
+    url: /projects
+  - title: Blog
+    url: /blog
+  - title: CV
+    url: /cv
+  - title: Contact
+    url: /contact
+
+# Footer settings
+footer:
+  copyright: "© 2025 Josh Rowey. All rights reserved."
+  show_social: true
+  show_rss: true
+
+# Google Analytics (uncomment and add your tracking ID)
+# google_analytics: G-XXXXXXXXXX
+
+# Disqus comments (uncomment and add your shortname)
+# disqus:
+#   shortname: your-disqus-shortname

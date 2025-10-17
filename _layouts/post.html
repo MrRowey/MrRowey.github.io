@@ -1,36 +1,452 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    {% include head.html %}
-  </head>
-  <body>
+---
+layout: default
+---
 
-    {% include nav.html %}
-
-    <!-- Blog post layout -->
-    <main class="container post-content">
-      <article class="post">
-        <header class="post-header">
-          <h1 class="post-title">{{ page.title }}</h1>
-          <p class="post-meta">
-            {{ page.date | date: "%B %d, %Y" }}
-            {% if page.author %} • By {{ page.author }}{% endif %}
-            {% if page.tags %}
-              • Tags:
-              {% for tag in page.tags %}
-                <span class="tag">{{ tag }}</span>{% unless forloop.last %},{% endunless %}
-              {% endfor %}
-            {% endif %}
-          </p>
-        </header>
-
-        <div class="post-body">
-          {{ content }}
+<!-- Post Header with Featured Image -->
+<article class="post-article" itemscope itemtype="http://schema.org/BlogPosting">
+  
+  {% if page.image %}
+  <div class="post-hero">
+    <div class="post-hero-image">
+      <img src="{{ page.image | relative_url }}" 
+           alt="{{ page.title }}" 
+           itemprop="image"
+           class="hero-image">
+      <div class="hero-overlay">
+        <div class="container">
+          <div class="hero-content">
+            <div class="post-category">
+              {% if page.categories %}
+                {% for category in page.categories limit:1 %}
+                  <span class="category-badge">{{ category | capitalize }}</span>
+                {% endfor %}
+              {% endif %}
+            </div>
+            <h1 class="post-title-hero" itemprop="headline">{{ page.title }}</h1>
+          </div>
         </div>
-      </article>
-    </main>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  
+  <!-- Post Content Container -->
+  <div class="post-container">
+    <div class="container">
+      <div class="post-layout">
+        
+        <!-- Main Post Content -->
+        <main class="post-main">
+          
+          <!-- Post Header (if no featured image) -->
+          {% unless page.image %}
+          <header class="post-header">
+            <div class="post-category">
+              {% if page.categories %}
+                {% for category in page.categories limit:1 %}
+                  <span class="category-badge">{{ category | capitalize }}</span>
+                {% endfor %}
+              {% endif %}
+            </div>
+            <h1 class="post-title" itemprop="headline">{{ page.title }}</h1>
+            {% if page.excerpt %}
+              <p class="post-excerpt" itemprop="description">{{ page.excerpt | strip_html | truncate: 160 }}</p>
+            {% endif %}
+          </header>
+          {% endunless %}
+          
+          <!-- Post Meta Information -->
+          <div class="post-meta-section">
+            <div class="post-meta" itemprop="author" itemscope itemtype="http://schema.org/Person">
+              
+              <!-- Author Info -->
+              <div class="author-meta">
+                {% if site.author_avatar %}
+                  <img src="{{ site.author_avatar | relative_url }}" 
+                       alt="{{ page.author | default: site.author }}" 
+                       class="author-avatar">
+                {% else %}
+                  <div class="author-avatar-placeholder">
+                    <i class="fas fa-user"></i>
+                  </div>
+                {% endif %}
+                <div class="author-details">
+                  <span class="author-name" itemprop="name">
+                    {{ page.author | default: site.author }}
+                  </span>
+                  <div class="post-date-info">
+                    <time datetime="{{ page.date | date_to_xmlschema }}" 
+                          itemprop="datePublished"
+                          class="post-date">
+                      <i class="fas fa-calendar-alt"></i>
+                      {{ page.date | date: "%B %d, %Y" }}
+                    </time>
+                    {% if page.last_modified_at %}
+                      <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" 
+                            itemprop="dateModified"
+                            class="post-updated">
+                        <i class="fas fa-edit"></i>
+                        Updated {{ page.last_modified_at | date: "%B %d, %Y" }}
+                      </time>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Reading Time & Stats -->
+              <div class="post-stats">
+                {% assign word_count = content | number_of_words %}
+                {% assign reading_time = word_count | divided_by: 200 | plus: 1 %}
+                <span class="reading-time">
+                  <i class="fas fa-clock"></i>
+                  {{ reading_time }} min read
+                </span>
+                <span class="word-count">
+                  <i class="fas fa-file-word"></i>
+                  {{ word_count }} words
+                </span>
+              </div>
+            </div>
+            
+            <!-- Post Tags -->
+            {% if page.tags %}
+            <div class="post-tags">
+              <i class="fas fa-tags"></i>
+              {% for tag in page.tags %}
+                <a href="/tags/{{ tag | slugify }}" class="tag-link" itemprop="keywords">
+                  {{ tag }}
+                </a>
+              {% endfor %}
+            </div>
+            {% endif %}
+            
+            <!-- Social Share Buttons -->
+            <div class="post-share">
+              <span class="share-label">
+                <i class="fas fa-share-alt"></i>
+                Share:
+              </span>
+              <div class="share-buttons">
+                <a href="https://twitter.com/intent/tweet?text={{ page.title | url_encode }}&url={{ page.url | absolute_url | url_encode }}" 
+                   target="_blank" 
+                   class="share-btn twitter"
+                   aria-label="Share on Twitter">
+                  <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}" 
+                   target="_blank" 
+                   class="share-btn linkedin"
+                   aria-label="Share on LinkedIn">
+                  <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url | url_encode }}" 
+                   target="_blank" 
+                   class="share-btn facebook"
+                   aria-label="Share on Facebook">
+                  <i class="fab fa-facebook-f"></i>
+                </a>
+                <button class="share-btn copy-link" 
+                        onclick="copyToClipboard('{{ page.url | absolute_url }}')"
+                        aria-label="Copy link">
+                  <i class="fas fa-link"></i>
+                </button>
+              </div>
+            </div>
+            
+          </div>
+          
+          <!-- Table of Contents (if enabled) -->
+          {% if page.toc != false and page.toc_min_headers >= 2 %}
+          <div class="table-of-contents">
+            <h3><i class="fas fa-list"></i> Table of Contents</h3>
+            <div id="toc-content">
+              <!-- Generated by JavaScript -->
+            </div>
+          </div>
+          {% endif %}
+          
+          <!-- Post Content -->
+          <div class="post-content" itemprop="articleBody">
+            {{ content }}
+          </div>
+          
+          <!-- Post Footer -->
+          <footer class="post-footer">
+            
+            <!-- Categories -->
+            {% if page.categories %}
+            <div class="post-categories">
+              <strong>Categories:</strong>
+              {% for category in page.categories %}
+                <a href="/categories/{{ category | slugify }}" class="category-link">
+                  {{ category | capitalize }}
+                </a>
+              {% endfor %}
+            </div>
+            {% endif %}
+            
+            <!-- Related Posts -->
+            {% assign related_posts = site.related_posts | limit: 3 %}
+            {% if related_posts.size > 0 %}
+            <div class="related-posts">
+              <h3><i class="fas fa-newspaper"></i> Related Posts</h3>
+              <div class="related-posts-grid">
+                {% for related in related_posts %}
+                <article class="related-post">
+                  {% if related.image %}
+                    <a href="{{ related.url | relative_url }}" class="related-image">
+                      <img src="{{ related.image | relative_url }}" 
+                           alt="{{ related.title }}"
+                           loading="lazy">
+                    </a>
+                  {% endif %}
+                  <div class="related-content">
+                    <h4>
+                      <a href="{{ related.url | relative_url }}">{{ related.title }}</a>
+                    </h4>
+                    <p class="related-excerpt">
+                      {{ related.excerpt | strip_html | truncate: 100 }}
+                    </p>
+                    <time class="related-date">
+                      {{ related.date | date: "%B %d, %Y" }}
+                    </time>
+                  </div>
+                </article>
+                {% endfor %}
+              </div>
+            </div>
+            {% endif %}
+            
+            <!-- Author Bio -->
+            <div class="author-bio">
+              <div class="author-bio-content">
+                {% if site.author_avatar %}
+                  <img src="{{ site.author_avatar | relative_url }}" 
+                       alt="{{ site.author }}" 
+                       class="author-bio-avatar">
+                {% endif %}
+                <div class="author-bio-text">
+                  <h4>About {{ page.author | default: site.author }}</h4>
+                  <p>{{ site.author_bio | default: "Primary School ICT Technician with 7+ years of experience in educational technology, open source development, and IT infrastructure management." }}</p>
+                  <div class="author-social">
+                    {% if site.social.github %}
+                      <a href="https://github.com/{{ site.social.github }}" target="_blank" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                      </a>
+                    {% endif %}
+                    {% if site.social.linkedin %}
+                      <a href="https://linkedin.com/in/{{ site.social.linkedin }}" target="_blank" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                      </a>
+                    {% endif %}
+                    {% if site.social.twitter %}
+                      <a href="https://twitter.com/{{ site.social.twitter }}" target="_blank" aria-label="Twitter">
+                        <i class="fab fa-twitter"></i>
+                      </a>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Post Navigation -->
+            <nav class="post-navigation">
+              {% if page.previous.url %}
+                <div class="nav-previous">
+                  <a href="{{ page.previous.url | relative_url }}" class="nav-link">
+                    <div class="nav-direction">
+                      <i class="fas fa-chevron-left"></i>
+                      Previous Post
+                    </div>
+                    <div class="nav-title">{{ page.previous.title }}</div>
+                  </a>
+                </div>
+              {% endif %}
+              
+              {% if page.next.url %}
+                <div class="nav-next">
+                  <a href="{{ page.next.url | relative_url }}" class="nav-link">
+                    <div class="nav-direction">
+                      Next Post
+                      <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="nav-title">{{ page.next.title }}</div>
+                  </a>
+                </div>
+              {% endif %}
+            </nav>
+            
+          </footer>
+          
+        </main>
+        
+        <!-- Post Sidebar -->
+        <aside class="post-sidebar">
+          
+          <!-- Sticky Table of Contents -->
+          {% if page.toc != false %}
+          <div class="sidebar-toc sticky">
+            <h4><i class="fas fa-list"></i> On This Page</h4>
+            <div id="sidebar-toc-content">
+              <!-- Generated by JavaScript -->
+            </div>
+          </div>
+          {% endif %}
+          
+          <!-- Recent Posts -->
+          <div class="sidebar-widget">
+            <h4><i class="fas fa-clock"></i> Recent Posts</h4>
+            <ul class="recent-posts">
+              {% for post in site.posts limit:5 %}
+                {% unless post.url == page.url %}
+                <li>
+                  <a href="{{ post.url | relative_url }}">
+                    <span class="recent-post-title">{{ post.title }}</span>
+                    <time class="recent-post-date">{{ post.date | date: "%b %d" }}</time>
+                  </a>
+                </li>
+                {% endunless %}
+              {% endfor %}
+            </ul>
+          </div>
+          
+          <!-- Popular Tags -->
+          {% assign tag_count = site.tags | size %}
+          {% if tag_count > 0 %}
+          <div class="sidebar-widget">
+            <h4><i class="fas fa-tags"></i> Popular Tags</h4>
+            <div class="tag-cloud">
+              {% for tag in site.tags limit:10 %}
+                <a href="/tags/{{ tag[0] | slugify }}" class="tag-cloud-item">
+                  {{ tag[0] }}
+                  <span class="tag-count">{{ tag[1] | size }}</span>
+                </a>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+          
+        </aside>
+        
+      </div>
+    </div>
+  </div>
+  
+</article>
 
-    {% include footer.html %}
+<!-- Comments Section (if enabled) -->
+{% if page.comments != false and site.disqus.shortname %}
+<section class="comments-section">
+  <div class="container">
+    <div class="comments-container">
+      <h3><i class="fas fa-comments"></i> Comments</h3>
+      <div id="disqus_thread"></div>
+      <script>
+        var disqus_config = function () {
+          this.page.url = '{{ page.url | absolute_url }}';
+          this.page.identifier = '{{ page.id }}';
+        };
+        (function() {
+          var d = document, s = d.createElement('script');
+          s.src = 'https://{{ site.disqus.shortname }}.disqus.com/embed.js';
+          s.setAttribute('data-timestamp', +new Date());
+          (d.head || d.body).appendChild(s);
+        })();
+      </script>
+    </div>
+  </div>
+</section>
+{% endif %}
 
-  </body>
-</html>
+<!-- Post JavaScript -->
+<script>
+// Copy to Clipboard Function
+function copyToClipboard(text) {
+  navigator.clipboard.writeText(text).then(function() {
+    // Show success feedback
+    const button = event.target.closest('.copy-link');
+    const originalIcon = button.innerHTML;
+    button.innerHTML = '<i class="fas fa-check"></i>';
+    button.classList.add('copied');
+    
+    setTimeout(() => {
+      button.innerHTML = originalIcon;
+      button.classList.remove('copied');
+    }, 2000);
+  }).catch(function(err) {
+    console.error('Could not copy text: ', err);
+  });
+}
+
+// Table of Contents Generation
+document.addEventListener('DOMContentLoaded', function() {
+  const tocContent = document.getElementById('toc-content');
+  const sidebarTocContent = document.getElementById('sidebar-toc-content');
+  
+  if (tocContent || sidebarTocContent) {
+    const headings = document.querySelectorAll('.post-content h2, .post-content h3, .post-content h4');
+    
+    if (headings.length > 0) {
+      let tocHTML = '<ul class="toc-list">';
+      
+      headings.forEach((heading, index) => {
+        const id = heading.id || `heading-${index}`;
+        heading.id = id;
+        
+        const level = heading.tagName.toLowerCase();
+        const text = heading.textContent;
+        
+        tocHTML += `<li class="toc-item toc-${level}">
+          <a href="#${id}" class="toc-link">${text}</a>
+        </li>`;
+      });
+      
+      tocHTML += '</ul>';
+      
+      if (tocContent) tocContent.innerHTML = tocHTML;
+      if (sidebarTocContent) sidebarTocContent.innerHTML = tocHTML;
+      
+      // Active TOC highlighting
+      const tocLinks = document.querySelectorAll('.toc-link');
+      
+      function highlightActiveTocItem() {
+        let activeHeading = null;
+        
+        headings.forEach(heading => {
+          const rect = heading.getBoundingClientRect();
+          if (rect.top <= 100 && rect.bottom >= 100) {
+            activeHeading = heading;
+          }
+        });
+        
+        tocLinks.forEach(link => {
+          link.classList.remove('active');
+          if (activeHeading && link.getAttribute('href') === `#${activeHeading.id}`) {
+            link.classList.add('active');
+          }
+        });
+      }
+      
+      window.addEventListener('scroll', highlightActiveTocItem);
+      highlightActiveTocItem();
+    }
+  }
+  
+  // Reading progress for long posts
+  const progressBar = document.querySelector('.progress-bar');
+  if (progressBar) {
+    function updateReadingProgress() {
+      const postContent = document.querySelector('.post-content');
+      const scrollTop = window.pageYOffset;
+      const docHeight = postContent.offsetHeight;
+      const winHeight = window.innerHeight;
+      const scrollPercent = scrollTop / (docHeight - winHeight);
+      const scrollPercentRounded = Math.round(scrollPercent * 100);
+      
+      progressBar.style.width = `${Math.min(scrollPercentRounded, 100)}%`;
+    }
+    
+    window.addEventListener('scroll', updateReadingProgress);
+  }
+});
+</script>

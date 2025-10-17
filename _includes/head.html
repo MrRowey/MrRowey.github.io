@@ -1,13 +1,156 @@
-<!-- Character encoding and viewport settings -->
+<!-- Essential Meta Tags -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="{{ page.description | default: site.description }}">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
 
-<!-- Page Title -->
+<!-- Primary Meta Tags -->
 <title>{{ page.title | default: site.title }}</title>
+<meta name="title" content="{{ page.title | default: site.title }}">
+<meta name="description" content="{{ page.description | default: site.description }}">
+<meta name="keywords" content="{% if page.tags %}{{ page.tags | join: ', ' }}, {% endif %}{{ site.keywords | default: 'ICT Technician, Educational Technology, Open Source, Jekyll, Primary School IT, Home Lab, Proxmox, Tech Support' }}">
+<meta name="author" content="{{ site.author | default: 'Josh Rowey' }}">
+<meta name="robots" content="index, follow">
+<meta name="language" content="{{ site.lang | default: 'en-GB' }}">
 
-<!-- Font Awesome -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- Canonical URL -->
+<link rel="canonical" href="{{ page.url | absolute_url }}">
 
-<!-- Global CSS -->
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:title" content="{{ page.title | default: site.title }}">
+<meta property="og:description" content="{{ page.description | default: site.description }}">
+<meta property="og:image" content="{{ page.image | default: site.image | absolute_url }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:locale" content="{{ site.lang | default: 'en_GB' }}">
+{% if page.layout == 'post' %}
+<meta property="article:author" content="{{ site.author }}">
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+<meta property="article:modified_time" content="{{ page.last_modified_at | default: page.date | date_to_xmlschema }}">
+{% if page.tags %}
+  {% for tag in page.tags %}
+<meta property="article:tag" content="{{ tag }}">
+  {% endfor %}
+{% endif %}
+{% endif %}
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="{{ page.url | absolute_url }}">
+<meta property="twitter:title" content="{{ page.title | default: site.title }}">
+<meta property="twitter:description" content="{{ page.description | default: site.description }}">
+<meta property="twitter:image" content="{{ page.image | default: site.image | absolute_url }}">
+{% if site.social.twitter %}
+<meta property="twitter:creator" content="@{{ site.social.twitter }}">
+{% endif %}
+
+<!-- Favicon and Icons -->
+<link rel="icon" type="image/x-icon" href="{{ '/favicon.ico' | relative_url }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/favicon-32x32.png' | relative_url }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/images/favicon-16x16.png' | relative_url }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
+<link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
+<meta name="theme-color" content="#2563eb">
+<meta name="msapplication-TileColor" content="#2563eb">
+
+<!-- DNS Prefetch for Performance -->
+<link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+<link rel="dns-prefetch" href="//fonts.googleapis.com">
+<link rel="dns-prefetch" href="//github.com">
+
+<!-- Preload Critical Resources -->
+<link rel="preload" href="{{ '/assets/css/style.css' | relative_url }}" as="style">
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" as="style">
+
+<!-- Stylesheets -->
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+<!-- RSS Feed -->
+<link type="application/atom+xml" rel="alternate" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title }}">
+
+<!-- SEO Plugin Tags -->
+{% seo %}
+
+<!-- Security Headers -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self';">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+<meta http-equiv="X-XSS-Protection" content="1; mode=block">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+
+<!-- Performance and Accessibility -->
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="{{ site.title }}">
+
+<!-- Schema.org Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "{% if page.layout == 'post' %}BlogPosting{% else %}Person{% endif %}",
+  {% if page.layout == 'post' %}
+  "headline": "{{ page.title }}",
+  "description": "{{ page.description | default: page.excerpt | strip_html | truncate: 160 }}",
+  "image": "{{ page.image | default: site.image | absolute_url }}",
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ site.author }}",
+    "url": "{{ site.url }}"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "{{ site.author }}",
+    "url": "{{ site.url }}"
+  }
+  {% else %}
+  "name": "{{ site.author }}",
+  "jobTitle": "Primary School ICT Technician",
+  "description": "{{ site.description }}",
+  "url": "{{ site.url }}",
+  "image": "{{ site.image | absolute_url }}",
+  "sameAs": [
+    {% if site.social.github %}"https://github.com/{{ site.social.github }}"{% endif %}
+    {% if site.social.linkedin %},
+    "https://linkedin.com/in/{{ site.social.linkedin }}"{% endif %}
+  ],
+  "alumniOf": {
+    "@type": "EducationalOrganization",
+    "name": "University of Derby"
+  },
+  "knowsAbout": [
+    "Educational Technology",
+    "IT Infrastructure",
+    "Open Source Development",
+    "Virtualization",
+    "Network Administration"
+  ]
+  {% endif %}
+}
+</script>
+
+<!-- Performance Monitoring (Optional - Uncomment when ready) -->
+<!-- Google Analytics 4 -->
+{% if site.google_analytics %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '{{ site.google_analytics }}');
+</script>
+{% endif %}
+
+<!-- Progressive Web App Support -->
+<link rel="manifest" href="{{ '/manifest.json' | relative_url }}">
+
+<!-- Print Styles -->
+<style media="print">
+  .no-print, .footer, .hero, .btn { display: none !important; }
+  body { font-size: 12pt; }
+  a[href]:after { content: " (" attr(href) ")"; }
+</style>

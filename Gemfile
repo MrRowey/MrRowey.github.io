@@ -9,6 +9,10 @@ gem "minima", "~> 2.5"
 # Jekyll plugins (these can be in a separate group)
 group :jekyll_plugins do
   gem "jekyll-feed", "~> 0.12"
+  gem "jekyll-sitemap", "~> 1.4"
+  gem "jekyll-seo-tag", "~> 2.8"
+  gem "jekyll-paginate", "~> 1.1"
+  gem "jekyll-redirect-from", "~> 0.16"
 end
 
 # Platform-specific gems (only needed for Windows or JRuby platforms)

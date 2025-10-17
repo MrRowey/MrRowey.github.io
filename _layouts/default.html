@@ -1,18 +1,255 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ site.lang | default: 'en-GB' }}" data-theme="{{ page.theme | default: 'light' }}">
   <head>
     {% include head.html %}
   </head>
-  <body>
-
+  
+  <body class="{% if page.layout %}layout-{{ page.layout }}{% endif %} {% if page.url == '/' %}home-page{% endif %}">
+    
+    <!-- Skip Navigation Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Page Loading Indicator -->
+    <div id="page-loader" class="page-loader" aria-hidden="true">
+      <div class="loader-spinner">
+        <i class="fas fa-spinner fa-spin"></i>
+      </div>
+    </div>
+    
+    <!-- Site Header with Navigation -->
     {% include nav.html %}
-
-    <!-- Main content area -->
-    <main class="container">
-      {{ content }}
+    
+    <!-- Page Progress Indicator -->
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <!-- Main Content Area -->
+    <main id="main-content" class="main-content" role="main">
+      
+      <!-- Page Header (if specified) -->
+      {% if page.show_header != false %}
+        {% unless page.url == '/' %}
+          <div class="page-header">
+            <div class="container">
+              {% if page.breadcrumbs != false %}
+                <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+                  <ol class="breadcrumb">
+                    <li>
+                      <a href="/" aria-label="Home">
+                        <i class="fas fa-home"></i>
+                        <span class="sr-only">Home</span>
+                      </a>
+                    </li>
+                    {% assign url_parts = page.url | split: '/' %}
+                    {% assign current_path = '' %}
+                    {% for part in url_parts %}
+                      {% unless forloop.first %}
+                        {% assign current_path = current_path | append: '/' | append: part %}
+                        <li>
+                          {% if forloop.last %}
+                            <span aria-current="page">{{ page.title | default: part | replace: '-', ' ' | replace: '.html', '' | capitalize }}</span>
+                          {% else %}
+                            <a href="{{ current_path }}">{{ part | replace: '-', ' ' | capitalize }}</a>
+                          {% endif %}
+                        </li>
+                      {% endunless %}
+                    {% endfor %}
+                  </ol>
+                </nav>
+              {% endif %}
+              
+              {% if page.title and page.url != '/' %}
+                <div class="page-title-section">
+                  <h1 class="page-title">{{ page.title }}</h1>
+                  {% if page.description %}
+                    <p class="page-description">{{ page.description }}</p>
+                  {% endif %}
+                  
+                  {% if page.layout == 'post' %}
+                    <div class="post-meta">
+                      <time datetime="{{ page.date | date_to_xmlschema }}" class="post-date">
+                        <i class="fas fa-calendar-alt"></i>
+                        {{ page.date | date: "%B %d, %Y" }}
+                      </time>
+                      {% if page.author %}
+                        <span class="post-author">
+                          <i class="fas fa-user"></i>
+                          {{ page.author }}
+                        </span>
+                      {% endif %}
+                      {% if page.reading_time %}
+                        <span class="reading-time">
+                          <i class="fas fa-clock"></i>
+                          {{ page.reading_time }} min read
+                        </span>
+                      {% endif %}
+                      {% if page.tags %}
+                        <div class="post-tags">
+                          {% for tag in page.tags %}
+                            <span class="tag">{{ tag }}</span>
+                          {% endfor %}
+                        </div>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endunless %}
+      {% endif %}
+      
+      <!-- Main Content Container -->
+      <div class="content-wrapper">
+        {{ content }}
+      </div>
+      
     </main>
-
+    
+    <!-- Cookie Consent Notice (Optional) -->
+    {% if site.show_cookie_notice %}
+    <div id="cookie-notice" class="cookie-notice" role="dialog" aria-live="polite" aria-label="Cookie consent" style="display: none;">
+      <div class="cookie-content">
+        <p>
+          <i class="fas fa-cookie-bite"></i>
+          This site uses cookies to enhance your experience. By continuing to browse, you agree to our use of cookies.
+        </p>
+        <div class="cookie-actions">
+          <button class="btn btn-primary" onclick="acceptCookies()">Accept</button>
+          <button class="btn btn-outline" onclick="declineCookies()">Decline</button>
+          <a href="/privacy" class="cookie-link">Learn More</a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+    
+    <!-- Site Footer -->
     {% include footer.html %}
-
+    
+    <!-- Scroll to Top Button (Global) -->
+    <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top" title="Back to top">
+      <i class="fas fa-chevron-up"></i>
+    </button>
+    
+    <!-- Global JavaScript -->
+    <script>
+      // Page Loading
+      window.addEventListener('load', function() {
+        const loader = document.getElementById('page-loader');
+        if (loader) {
+          loader.style.opacity = '0';
+          setTimeout(() => loader.style.display = 'none', 300);
+        }
+      });
+      
+      // Reading Progress Bar
+      window.addEventListener('scroll', function() {
+        const progressBar = document.getElementById('progressBar');
+        if (progressBar) {
+          const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+          const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          const scrolled = (winScroll / height) * 100;
+          progressBar.style.width = scrolled + '%';
+        }
+        
+        // Scroll to Top Button
+        const scrollBtn = document.getElementById('scrollToTop');
+        if (scrollBtn) {
+          if (window.pageYOffset > 300) {
+            scrollBtn.classList.add('visible');
+          } else {
+            scrollBtn.classList.remove('visible');
+          }
+        }
+      });
+      
+      // Scroll to Top Functionality
+      document.getElementById('scrollToTop')?.addEventListener('click', function() {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+      
+      // Cookie Notice Functions
+      function acceptCookies() {
+        localStorage.setItem('cookieConsent', 'accepted');
+        document.getElementById('cookie-notice').style.display = 'none';
+      }
+      
+      function declineCookies() {
+        localStorage.setItem('cookieConsent', 'declined');
+        document.getElementById('cookie-notice').style.display = 'none';
+      }
+      
+      // Show cookie notice if not already consented
+      document.addEventListener('DOMContentLoaded', function() {
+        const cookieNotice = document.getElementById('cookie-notice');
+        if (cookieNotice && !localStorage.getItem('cookieConsent')) {
+          setTimeout(() => cookieNotice.style.display = 'block', 2000);
+        }
+      });
+      
+      // Enhanced link handling
+      document.querySelectorAll('a[href^="http"]').forEach(link => {
+        if (!link.hostname.includes(window.location.hostname)) {
+          link.setAttribute('target', '_blank');
+          link.setAttribute('rel', 'noopener noreferrer');
+          
+          // Add external link indicator
+          if (!link.querySelector('.external-link-icon')) {
+            link.innerHTML += ' <i class="fas fa-external-link-alt external-link-icon" aria-hidden="true"></i>';
+          }
+        }
+      });
+      
+      // Lazy loading for images
+      if ('IntersectionObserver' in window) {
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const img = entry.target;
+              img.src = img.dataset.src;
+              img.classList.remove('lazy');
+              imageObserver.unobserve(img);
+            }
+          });
+        });
+        
+        document.querySelectorAll('img[data-src]').forEach(img => {
+          imageObserver.observe(img);
+        });
+      }
+      
+      // Performance monitoring
+      window.addEventListener('load', function() {
+        if ('performance' in window && 'measure' in window.performance) {
+          performance.mark('page-loaded');
+          
+          // Log performance metrics (optional)
+          const navigation = performance.getEntriesByType('navigation')[0];
+          if (navigation) {
+            console.log('Page Load Time:', navigation.loadEventEnd - navigation.loadEventStart, 'ms');
+          }
+        }
+      });
+      
+      // Service Worker Registration (for PWA features)
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/sw.js')
+            .then(registration => console.log('SW registered'))
+            .catch(error => console.log('SW registration failed'));
+        });
+      }
+      
+    </script>
+    
+    <!-- Conditional Analytics -->
+    {% if jekyll.environment == 'production' and site.google_analytics %}
+      {% include analytics.html %}
+    {% endif %}
+    
   </body>
 </html>

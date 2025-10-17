@@ -1,7 +1,26 @@
 ---
 layout: default
-title: 'My Portfolio'
+title: 'Josh Rowey - ICT Technician & Tech Enthusiast'
+description: 'Primary School ICT Technician with 7+ years experience. Open source contributor, home lab enthusiast, and technology educator based in the UK.'
 ---
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Hi, I'm <span class="highlight">Josh Rowey</span></h1>
+      <p class="hero-subtitle">Primary School ICT Technician | Tech Enthusiast | Open Source Contributor</p>
+      <p class="hero-description">
+        Passionate about using technology to enrich education and empower both students and teachers. 
+        With 7+ years of hands-on experience and a BSc in Computing & IT from the University of Derby.
+      </p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- About Me -->
 <section class="section about-section fade-up" id="about">
@@ -30,9 +49,10 @@ title: 'My Portfolio'
 
 
 <!-- Featured Projects Section -->
-<section class="section">
-  
-  <h2><i class="fas fa-star icon-header"></i> Featured Projects</h2>
+<section class="section" id="projects">
+  <div class="container">
+    <h2><i class="fas fa-star icon-header"></i> Featured Projects</h2>
+    <p class="section-subtitle">Open source contributions and personal projects showcasing my technical expertise</p>
 
   <div class="grid">
   
@@ -64,8 +84,10 @@ title: 'My Portfolio'
 </section>
 
 <!-- Home Lab Projects Section -->
-<section class="section">
-  <h2><i class="fas fa-network-wired icon-header"></i> Home Lab Projects</h2>
+<section class="section" id="homelab">
+  <div class="container">
+    <h2><i class="fas fa-network-wired icon-header"></i> Home Lab Projects</h2>
+    <p class="section-subtitle">Self-hosted solutions and infrastructure projects in my personal lab environment</p>
   <div class="grid">
     <div class="card">
       <h3><i class="fas fa-server icon"></i> Compact Proxmox Configuration</h3>
@@ -190,5 +212,19 @@ title: 'My Portfolio'
       <a href="https://www.credly.com/badges/1c343d58-4c9d-4b19-bb64-75e515dadf15/public_url" target="_blank">Verify on Credly</a>
     </div>
 
+  </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="section cta-section" id="contact">
+  <div class="container">
+    <div class="cta-content">
+      <h2>Let's Connect</h2>
+      <p>Interested in collaborating on educational technology, open source projects, or discussing IT solutions? I'd love to hear from you.</p>
+      <div class="cta-buttons">
+        <a href="/contact" class="btn btn-primary">Get In Touch</a>
+        <a href="/cv" class="btn btn-outline">View My CV</a>
+      </div>
+    </div>
   </div>
 </section>
