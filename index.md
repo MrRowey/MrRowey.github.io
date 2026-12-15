@@ -65,7 +65,7 @@ description: 'Primary School ICT Technician with 7+ years experience. Open sourc
         <li><i class="fas fa-paint-brush icon"></i> Transitioning to a Jekyll-based UI</li>
         <li><i class="fas fa-play icon"></i> Repo still used as a testing ground for new ideas</li>
       </ul>
-      <a href="https://github.com/MrRowey/FAF-Patchnotes-Site" target="_blank">View on GitHub</a>
+      <a href="https://github.com/MrRowey/FAF-Patchnotes-Site" target="_blank" rel="noopener noreferrer">View on GitHub</a>
     </div>
 
     <div class="card">
@@ -77,7 +77,7 @@ description: 'Primary School ICT Technician with 7+ years experience. Open sourc
         <li><i class="fas fa-exchange-alt icon"></i> Simplified news creation for non-technical users</li>
         <li><i class="fas fa-lightbulb icon"></i> Gained experience working with OAuth authentication</li>
       </ul>
-      <a href="https://github.com/MrRowey/FAF-News-Publisher-WPF" target="_blank">View on GitHub</a>
+      <a href="https://github.com/MrRowey/FAF-News-Publisher-WPF" target="_blank" rel="noopener noreferrer">View on GitHub</a>
     </div>
 
   </div>
@@ -196,7 +196,7 @@ description: 'Primary School ICT Technician with 7+ years experience. Open sourc
         <li><i class="fas fa-user-shield icon"></i> Defense principles and vulnerability analysis</li>
         <li><i class="fas fa-road icon"></i> Career awareness in cybersecurity</li>
       </ul>
-      <a href="https://www.credly.com/badges/b768f2f8-8566-419b-a064-f161e6d79817/public_url" target="_blank">Verify on Credly</a>
+      <a href="https://www.credly.com/badges/b768f2f8-8566-419b-a064-f161e6d79817/public_url" target="_blank" rel="noopener noreferrer">Verify on Credly</a>
     </div>
 
     <!-- Computer Hardware Basics -->
@@ -209,7 +209,7 @@ description: 'Primary School ICT Technician with 7+ years experience. Open sourc
         <li><i class="fas fa-tools icon"></i> Installation, upgrades, and maintenance</li>
         <li><i class="fas fa-wrench icon"></i> Basic diagnostics and troubleshooting</li>
       </ul>
-      <a href="https://www.credly.com/badges/1c343d58-4c9d-4b19-bb64-75e515dadf15/public_url" target="_blank">Verify on Credly</a>
+      <a href="https://www.credly.com/badges/1c343d58-4c9d-4b19-bb64-75e515dadf15/public_url" target="_blank" rel="noopener noreferrer">Verify on Credly</a>
     </div>
 
   </div>

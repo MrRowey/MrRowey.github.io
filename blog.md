@@ -18,7 +18,7 @@ description: 'Insights on educational technology, open source development, home 
   </div>
 </section>
 
-<main class="section blog-section">
+<section class="section blog-section">
   <div class="container">
     
     <!-- Blog Categories -->
@@ -56,24 +56,6 @@ description: 'Insights on educational technology, open source development, home 
           </article>
         {% endfor %}
       </div>
-
-      {% if paginator.total_pages > 1 %}
-        <nav class="pagination" role="navigation" aria-label="Pagination">
-          {% if paginator.previous_page %}
-            <a href="{{ paginator.previous_page_path | relative_url }}" class="pagination-prev">← Newer Posts</a>
-          {% else %}
-            <span class="pagination-prev disabled">← Newer Posts</span>
-          {% endif %}
-
-          <span class="pagination-page">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
-
-          {% if paginator.next_page %}
-            <a href="{{ paginator.next_page_path | relative_url }}" class="pagination-next">Older Posts →</a>
-          {% else %}
-            <span class="pagination-next disabled">Older Posts →</span>
-          {% endif %}
-        </nav>
-      {% endif %}
 
     {% else %}
       <!-- Empty State -->
@@ -142,7 +124,7 @@ description: 'Insights on educational technology, open source development, home 
     </aside>
     
   </div>
-</main>
+</section>
 
 <!-- Newsletter Signup -->
 <section class="section newsletter-section">
@@ -153,7 +135,7 @@ description: 'Insights on educational technology, open source development, home 
       <div class="newsletter-form">
         <p><em>Newsletter functionality coming soon! For now, follow me on GitHub or check back regularly for updates.</em></p>
         <div class="social-follow">
-          <a href="https://github.com/MrRowey" class="social-link" target="_blank">
+          <a href="https://github.com/MrRowey" class="social-link" target="_blank" rel="noopener noreferrer">
             <i class="fab fa-github"></i> Follow on GitHub
           </a>
         </div>

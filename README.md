@@ -160,7 +160,7 @@ This project is open source and available under the [MIT License](LICENSE).
 **Josh Rowey** - Primary School ICT Technician passionate about technology education and open source development.
 
 - 🌐 Website: [mrrowey.github.io](https://mrrowey.github.io)
-- 💼 LinkedIn: [Connect with me](https://linkedin.com/in/yourprofile)
+- 💼 LinkedIn: [Connect with me](https://www.linkedin.com/in/josh-row-938394255/)
 - 🐙 GitHub: [@MrRowey](https://github.com/MrRowey)
 
 ---

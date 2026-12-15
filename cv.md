@@ -12,14 +12,14 @@ description: 'Experienced ICT Technician specialising in educational technology,
         <h1>Josh Rowey</h1>
         <p class="cv-title">Primary School ICT Technician</p>
         <div class="cv-contact">
-          <span><i class="fas fa-envelope"></i> your.email@example.com</span>
+          <span><i class="fab fa-github"></i> github.com/MrRowey</span>
           <span><i class="fab fa-github"></i> github.com/MrRowey</span>
           <span><i class="fas fa-map-marker-alt"></i> United Kingdom</span>
         </div>
       </div>
       <div class="cv-actions">
         <a href="/contact" class="btn btn-primary">Contact Me</a>
-        <a href="#" class="btn btn-outline" onclick="window.print()">
+        <a href="#" class="btn btn-outline print-button">
           <i class="fas fa-download"></i> Download PDF
         </a>
       </div>
@@ -261,7 +261,7 @@ description: 'Experienced ICT Technician specialising in educational technology,
             <li><i class="fas fa-paint-brush"></i> Transitioning to a Jekyll-based UI</li>
             <li><i class="fas fa-chart-line"></i> Enhances communication and accessibility for patch notes</li>
           </ul>
-          <a href="https://github.com/MrRowey/FAF-Patchnotes-Site" target="_blank">View on GitHub</a>
+          <a href="https://github.com/MrRowey/FAF-Patchnotes-Site" target="_blank" rel="noopener noreferrer">View on GitHub</a>
         </div>
 
         <div class="card">
@@ -272,7 +272,7 @@ description: 'Experienced ICT Technician specialising in educational technology,
             <li><i class="fas fa-file-alt"></i> Supported Markdown export for publishing</li>
             <li><i class="fas fa-lightbulb"></i> Helped improve UX understanding and C# workflows</li>
           </ul>
-          <a href="https://github.com/MrRowey/FAF-News-Publisher-WPF" target="_blank">View on GitHub</a>
+          <a href="https://github.com/MrRowey/FAF-News-Publisher-WPF" target="_blank" rel="noopener noreferrer">View on GitHub</a>
         </div>
 
         <div class="card">
@@ -414,10 +414,10 @@ description: 'Experienced ICT Technician specialising in educational technology,
         <a href="/contact" class="btn btn-primary">
           <i class="fas fa-envelope"></i> Get In Touch
         </a>
-        <a href="https://github.com/MrRowey" target="_blank" class="btn btn-outline">
+          <a href="https://github.com/MrRowey" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
           <i class="fab fa-github"></i> View My Work
         </a>
-        <a href="#" class="btn btn-outline" onclick="window.print()">
+        <a href="#" class="btn btn-outline print-button">
           <i class="fas fa-download"></i> Download CV
         </a>
       </div>

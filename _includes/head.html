@@ -45,10 +45,7 @@
 {% endif %}
 
 <!-- Favicon and Icons -->
-<link rel="icon" type="image/x-icon" href="{{ '/favicon.ico' | relative_url }}">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/favicon-32x32.png' | relative_url }}">
-<link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/images/favicon-16x16.png' | relative_url }}">
-<link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
+<link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}">
 <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
 <meta name="theme-color" content="#2563eb">
 <meta name="msapplication-TileColor" content="#2563eb">
@@ -72,11 +69,10 @@
 <!-- SEO Plugin Tags -->
 {% seo %}
 
-<!-- Security Headers -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self';">
+<!-- Defence-in-depth policies. Configure equivalent response headers at the host/proxy. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; img-src 'self' data: https:; script-src 'self'; style-src 'self' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self'; form-action 'self'; upgrade-insecure-requests;">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
-<meta http-equiv="X-XSS-Protection" content="1; mode=block">
 <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
 
 <!-- Performance and Accessibility -->
@@ -86,71 +82,5 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="{{ site.title }}">
 
-<!-- Schema.org Structured Data -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "{% if page.layout == 'post' %}BlogPosting{% else %}Person{% endif %}",
-  {% if page.layout == 'post' %}
-  "headline": "{{ page.title }}",
-  "description": "{{ page.description | default: page.excerpt | strip_html | truncate: 160 }}",
-  "image": "{{ page.image | default: site.image | absolute_url }}",
-  "datePublished": "{{ page.date | date_to_xmlschema }}",
-  "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
-  "author": {
-    "@type": "Person",
-    "name": "{{ site.author }}",
-    "url": "{{ site.url }}"
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "{{ site.author }}",
-    "url": "{{ site.url }}"
-  }
-  {% else %}
-  "name": "{{ site.author }}",
-  "jobTitle": "Primary School ICT Technician",
-  "description": "{{ site.description }}",
-  "url": "{{ site.url }}",
-  "image": "{{ site.image | absolute_url }}",
-  "sameAs": [
-    {% if site.social.github %}"https://github.com/{{ site.social.github }}"{% endif %}
-    {% if site.social.linkedin %},
-    "https://linkedin.com/in/{{ site.social.linkedin }}"{% endif %}
-  ],
-  "alumniOf": {
-    "@type": "EducationalOrganization",
-    "name": "University of Derby"
-  },
-  "knowsAbout": [
-    "Educational Technology",
-    "IT Infrastructure",
-    "Open Source Development",
-    "Virtualization",
-    "Network Administration"
-  ]
-  {% endif %}
-}
-</script>
-
-<!-- Performance Monitoring (Optional - Uncomment when ready) -->
-<!-- Google Analytics 4 -->
-{% if site.google_analytics %}
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', '{{ site.google_analytics }}');
-</script>
-{% endif %}
-
-<!-- Progressive Web App Support -->
-<link rel="manifest" href="{{ '/manifest.json' | relative_url }}">
-
-<!-- Print Styles -->
-<style media="print">
-  .no-print, .footer, .hero, .btn { display: none !important; }
-  body { font-size: 12pt; }
-  a[href]:after { content: " (" attr(href) ")"; }
-</style>
+<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/nav.js' | relative_url }}" defer></script>

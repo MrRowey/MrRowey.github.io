@@ -2,7 +2,7 @@
 title: "Josh Rowey"
 description: "Primary School ICT Technician | Tech Enthusiast | Open Source Contributor"
 author: "Josh Rowey"
-email: "your.email@example.com"  # Update with your actual email
+email: ""
 baseurl: ""  # Leave this empty if this is the root of the site
 url: "https://mrrowey.github.io"
 
@@ -17,31 +17,22 @@ plugins:
   - jekyll-feed
   - jekyll-sitemap
   - jekyll-seo-tag
-  - jekyll-paginate
   - jekyll-redirect-from
-
-# Pagination
-paginate: 10
-paginate_path: "/blog/page:num/"
 
 # Social Media & Contact
 social:
   github: MrRowey
   linkedin: # Add your LinkedIn username
   twitter: # Add your Twitter handle
-  email: # your.email@example.com
+  email:
 
 # SEO Settings
-lang: en_GB
+lang: en-GB
 timezone: Europe/London  # UK timezone
-logo: /assets/images/logo.png  # Add if you have a logo
 image: /assets/images/bannerImage.png  # Default image for social sharing
 
 # Collections
 collections:
-  projects:
-    output: true
-    permalink: /projects/:name/
   posts:
     output: true
     permalink: /blog/:year/:month/:day/:title/
@@ -55,12 +46,7 @@ defaults:
       layout: "post"
       author: "Josh Rowey"
       show_date: true
-      comments: true
-  - scope:
-      path: ""
-      type: "projects"
-    values:
-      layout: "project"
+      comments: false
   - scope:
       path: ""
     values:
@@ -99,10 +85,6 @@ github: [metadata]
 navigation:
   - title: Home
     url: /
-  - title: About
-    url: /about
-  - title: Projects
-    url: /projects
   - title: Blog
     url: /blog
   - title: CV

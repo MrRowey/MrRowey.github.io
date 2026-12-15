@@ -36,7 +36,7 @@ layout: default
       <div class="post-layout">
         
         <!-- Main Post Content -->
-        <main class="post-main">
+        <div class="post-main">
           
           <!-- Post Header (if no featured image) -->
           {% unless page.image %}
@@ -113,9 +113,9 @@ layout: default
             <div class="post-tags">
               <i class="fas fa-tags"></i>
               {% for tag in page.tags %}
-                <a href="/tags/{{ tag | slugify }}" class="tag-link" itemprop="keywords">
+                <span class="tag-link" itemprop="keywords">
                   {{ tag }}
-                </a>
+                </span>
               {% endfor %}
             </div>
             {% endif %}
@@ -128,25 +128,25 @@ layout: default
               </span>
               <div class="share-buttons">
                 <a href="https://twitter.com/intent/tweet?text={{ page.title | url_encode }}&url={{ page.url | absolute_url | url_encode }}" 
-                   target="_blank" 
+                   target="_blank" rel="noopener noreferrer"
                    class="share-btn twitter"
                    aria-label="Share on Twitter">
                   <i class="fab fa-twitter"></i>
                 </a>
                 <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}" 
-                   target="_blank" 
+                   target="_blank" rel="noopener noreferrer"
                    class="share-btn linkedin"
                    aria-label="Share on LinkedIn">
                   <i class="fab fa-linkedin-in"></i>
                 </a>
                 <a href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url | url_encode }}" 
-                   target="_blank" 
+                   target="_blank" rel="noopener noreferrer"
                    class="share-btn facebook"
                    aria-label="Share on Facebook">
                   <i class="fab fa-facebook-f"></i>
                 </a>
-                <button class="share-btn copy-link" 
-                        onclick="copyToClipboard('{{ page.url | absolute_url }}')"
+               <button class="share-btn copy-link" type="button"
+                        data-copy-url="{{ page.url | absolute_url | escape }}"
                         aria-label="Copy link">
                   <i class="fas fa-link"></i>
                 </button>
@@ -178,9 +178,9 @@ layout: default
             <div class="post-categories">
               <strong>Categories:</strong>
               {% for category in page.categories %}
-                <a href="/categories/{{ category | slugify }}" class="category-link">
+                <span class="category-link">
                   {{ category | capitalize }}
-                </a>
+                </span>
               {% endfor %}
             </div>
             {% endif %}
@@ -230,17 +230,17 @@ layout: default
                   <p>{{ site.author_bio | default: "Primary School ICT Technician with 7+ years of experience in educational technology, open source development, and IT infrastructure management." }}</p>
                   <div class="author-social">
                     {% if site.social.github %}
-                      <a href="https://github.com/{{ site.social.github }}" target="_blank" aria-label="GitHub">
+                      <a href="https://github.com/{{ site.social.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                         <i class="fab fa-github"></i>
                       </a>
                     {% endif %}
                     {% if site.social.linkedin %}
-                      <a href="https://linkedin.com/in/{{ site.social.linkedin }}" target="_blank" aria-label="LinkedIn">
+                      <a href="https://linkedin.com/in/{{ site.social.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                         <i class="fab fa-linkedin-in"></i>
                       </a>
                     {% endif %}
                     {% if site.social.twitter %}
-                      <a href="https://twitter.com/{{ site.social.twitter }}" target="_blank" aria-label="Twitter">
+                      <a href="https://twitter.com/{{ site.social.twitter }}" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
                         <i class="fab fa-twitter"></i>
                       </a>
                     {% endif %}
@@ -278,7 +278,7 @@ layout: default
             
           </footer>
           
-        </main>
+        </div>
         
         <!-- Post Sidebar -->
         <aside class="post-sidebar">
@@ -317,10 +317,10 @@ layout: default
             <h4><i class="fas fa-tags"></i> Popular Tags</h4>
             <div class="tag-cloud">
               {% for tag in site.tags limit:10 %}
-                <a href="/tags/{{ tag[0] | slugify }}" class="tag-cloud-item">
+                <span class="tag-cloud-item">
                   {{ tag[0] }}
                   <span class="tag-count">{{ tag[1] | size }}</span>
-                </a>
+                </span>
               {% endfor %}
             </div>
           </div>
@@ -334,119 +334,4 @@ layout: default
   
 </article>
 
-<!-- Comments Section (if enabled) -->
-{% if page.comments != false and site.disqus.shortname %}
-<section class="comments-section">
-  <div class="container">
-    <div class="comments-container">
-      <h3><i class="fas fa-comments"></i> Comments</h3>
-      <div id="disqus_thread"></div>
-      <script>
-        var disqus_config = function () {
-          this.page.url = '{{ page.url | absolute_url }}';
-          this.page.identifier = '{{ page.id }}';
-        };
-        (function() {
-          var d = document, s = d.createElement('script');
-          s.src = 'https://{{ site.disqus.shortname }}.disqus.com/embed.js';
-          s.setAttribute('data-timestamp', +new Date());
-          (d.head || d.body).appendChild(s);
-        })();
-      </script>
-    </div>
-  </div>
-</section>
-{% endif %}
-
-<!-- Post JavaScript -->
-<script>
-// Copy to Clipboard Function
-function copyToClipboard(text) {
-  navigator.clipboard.writeText(text).then(function() {
-    // Show success feedback
-    const button = event.target.closest('.copy-link');
-    const originalIcon = button.innerHTML;
-    button.innerHTML = '<i class="fas fa-check"></i>';
-    button.classList.add('copied');
-    
-    setTimeout(() => {
-      button.innerHTML = originalIcon;
-      button.classList.remove('copied');
-    }, 2000);
-  }).catch(function(err) {
-    console.error('Could not copy text: ', err);
-  });
-}
-
-// Table of Contents Generation
-document.addEventListener('DOMContentLoaded', function() {
-  const tocContent = document.getElementById('toc-content');
-  const sidebarTocContent = document.getElementById('sidebar-toc-content');
-  
-  if (tocContent || sidebarTocContent) {
-    const headings = document.querySelectorAll('.post-content h2, .post-content h3, .post-content h4');
-    
-    if (headings.length > 0) {
-      let tocHTML = '<ul class="toc-list">';
-      
-      headings.forEach((heading, index) => {
-        const id = heading.id || `heading-${index}`;
-        heading.id = id;
-        
-        const level = heading.tagName.toLowerCase();
-        const text = heading.textContent;
-        
-        tocHTML += `<li class="toc-item toc-${level}">
-          <a href="#${id}" class="toc-link">${text}</a>
-        </li>`;
-      });
-      
-      tocHTML += '</ul>';
-      
-      if (tocContent) tocContent.innerHTML = tocHTML;
-      if (sidebarTocContent) sidebarTocContent.innerHTML = tocHTML;
-      
-      // Active TOC highlighting
-      const tocLinks = document.querySelectorAll('.toc-link');
-      
-      function highlightActiveTocItem() {
-        let activeHeading = null;
-        
-        headings.forEach(heading => {
-          const rect = heading.getBoundingClientRect();
-          if (rect.top <= 100 && rect.bottom >= 100) {
-            activeHeading = heading;
-          }
-        });
-        
-        tocLinks.forEach(link => {
-          link.classList.remove('active');
-          if (activeHeading && link.getAttribute('href') === `#${activeHeading.id}`) {
-            link.classList.add('active');
-          }
-        });
-      }
-      
-      window.addEventListener('scroll', highlightActiveTocItem);
-      highlightActiveTocItem();
-    }
-  }
-  
-  // Reading progress for long posts
-  const progressBar = document.querySelector('.progress-bar');
-  if (progressBar) {
-    function updateReadingProgress() {
-      const postContent = document.querySelector('.post-content');
-      const scrollTop = window.pageYOffset;
-      const docHeight = postContent.offsetHeight;
-      const winHeight = window.innerHeight;
-      const scrollPercent = scrollTop / (docHeight - winHeight);
-      const scrollPercentRounded = Math.round(scrollPercent * 100);
-      
-      progressBar.style.width = `${Math.min(scrollPercentRounded, 100)}%`;
-    }
-    
-    window.addEventListener('scroll', updateReadingProgress);
-  }
-});
-</script>
+<script src="{{ '/assets/js/post.js' | relative_url }}" defer></script>

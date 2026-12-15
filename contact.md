@@ -18,7 +18,7 @@ description: "Get in touch about educational technology, open source collaborati
   </div>
 </section>
 
-<main class="section contact-section">
+<section class="section contact-section">
   <div class="container">
     
     <!-- Contact Methods -->
@@ -36,7 +36,7 @@ description: "Get in touch about educational technology, open source collaborati
             <div class="contact-details">
               <h3>Email</h3>
               <p>For professional inquiries, collaborations, or IT consulting</p>
-              <a href="mailto:your.email@example.com" class="contact-link">your.email@example.com</a>
+              <p class="contact-link">Please use GitHub to get in touch.</p>
             </div>
           </div>
           
@@ -47,7 +47,7 @@ description: "Get in touch about educational technology, open source collaborati
             <div class="contact-details">
               <h3>GitHub</h3>
               <p>Open source collaboration and project discussions</p>
-              <a href="https://github.com/MrRowey" target="_blank" class="contact-link">@MrRowey</a>
+              <a href="https://github.com/MrRowey" target="_blank" rel="noopener noreferrer" class="contact-link">@MrRowey</a>
             </div>
           </div>
           
@@ -58,7 +58,7 @@ description: "Get in touch about educational technology, open source collaborati
             <div class="contact-details">
               <h3>LinkedIn</h3>
               <p>Professional networking and career opportunities</p>
-              <a href="https://linkedin.com/in/yourprofile" target="_blank" class="contact-link">Connect with me</a>
+              <a href="https://www.linkedin.com/in/josh-row-938394255/" target="_blank" rel="noopener noreferrer" class="contact-link">Connect with me</a>
             </div>
           </div>
           
@@ -167,10 +167,10 @@ description: "Get in touch about educational technology, open source collaborati
         </div>
         
         <div class="quick-contact-buttons">
-          <a href="mailto:your.email@example.com?subject=Professional%20Inquiry" class="btn btn-primary">
-            <i class="fas fa-envelope"></i> Send Email
+          <a href="https://github.com/MrRowey" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <i class="fab fa-github"></i> Contact via GitHub
           </a>
-          <a href="https://github.com/MrRowey" target="_blank" class="btn btn-outline">
+          <a href="https://github.com/MrRowey" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
             <i class="fab fa-github"></i> GitHub Profile
           </a>
         </div>
@@ -178,7 +178,7 @@ description: "Get in touch about educational technology, open source collaborati
     </section>
     
   </div>
-</main>
+</section>
 
 <!-- FAQ Section -->
 <section class="section faq-section">
