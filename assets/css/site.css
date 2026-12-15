@@ -381,6 +381,11 @@ blockquote {
   transition: var(--transition-fast);
 }
 
+.search-toggle,
+.search-overlay {
+  display: none;
+}
+
 .theme-toggle:hover,
 .search-toggle:hover {
   background-color: var(--bg-secondary);
