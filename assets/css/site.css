@@ -218,26 +218,6 @@ blockquote {
   background-color: var(--bg-secondary);
 }
 
-/* ===== LOADING STATES ===== */
-.page-loader {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: var(--bg-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  transition: opacity 0.3s ease;
-}
-
-.loader-spinner {
-  font-size: 2rem;
-  color: var(--primary-color);
-}
-
 /* ===== PROGRESS BAR ===== */
 .progress-container {
   position: fixed;

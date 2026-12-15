@@ -13,14 +13,6 @@
     });
   };
 
-  window.addEventListener('load', () => {
-    const loader = document.getElementById('page-loader');
-    if (loader) {
-      loader.style.opacity = '0';
-      window.setTimeout(() => { loader.style.display = 'none'; }, 300);
-    }
-  }, { once: true });
-
   window.addEventListener('scroll', updateScrollUI, { passive: true });
   updateScrollUI();
 
