@@ -81,6 +81,7 @@ description: 'Primary School ICT Technician with 7+ years experience. Open sourc
     </div>
 
   </div>
+  </div>
 </section>
 
 <!-- Home Lab Projects Section -->
@@ -134,6 +135,7 @@ description: 'Primary School ICT Technician with 7+ years experience. Open sourc
         <li><i class="fas fa-folder-open icon"></i> Reliable file storage and backup</li>
       </ul>
     </div>
+  </div>
   </div>
 </section>
 
