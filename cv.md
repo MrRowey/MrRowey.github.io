@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Josh Rowey - Curriculum Vitae'
-description: 'Experienced ICT Technician specialising in educational technology, open source development, and IT infrastructure management.'
+description: 'Technical support engineer with experience in escalations, educational IT, open source and infrastructure.'
 ---
 
 <!-- CV Header -->
@@ -10,18 +10,16 @@ description: 'Experienced ICT Technician specialising in educational technology,
     <div class="cv-header">
       <div class="cv-personal-info">
         <h1>Josh Rowey</h1>
-        <p class="cv-title">Primary School ICT Technician</p>
+        <p class="cv-title">Technical Support Engineer (Escalations)</p>
         <div class="cv-contact">
-          <span><i class="fab fa-github"></i> github.com/MrRowey</span>
-          <span><i class="fab fa-github"></i> github.com/MrRowey</span>
+          <a href="https://github.com/MrRowey">GitHub</a>
+          <a href="https://www.linkedin.com/in/josh-row-938394255/">LinkedIn</a>
           <span><i class="fas fa-map-marker-alt"></i> United Kingdom</span>
         </div>
       </div>
       <div class="cv-actions">
-        <a href="/contact" class="btn btn-primary">Contact Me</a>
-        <a href="#" class="btn btn-outline print-button">
-          <i class="fas fa-download"></i> Download PDF
-        </a>
+        <a href="/contact.html" class="btn btn-primary">Contact Me</a>
+        <button type="button" class="btn btn-outline print-button" hidden>Print / Save as PDF</button>
       </div>
     </div>
   </div>
@@ -33,9 +31,7 @@ description: 'Experienced ICT Technician specialising in educational technology,
     <h2><i class="fas fa-user-tie icon-header"></i> Professional Summary</h2>
     <div class="summary-content">
       <p>
-        <strong>Experienced IT professional</strong> with a BSc in Computing and Information Technology and 7+ years 
-        of hands-on experience in educational technology support. Currently serving as an IT Cluster Technician 
-        at REAch2, delivering comprehensive technical support across multiple primary schools.
+        <strong>Experienced IT professional</strong> with a BSc in Computing and Information Technology, currently working in technical support escalations at Neat Technology. Previously supported multi-site educational IT environments at REAch2.
       </p>
       <p>
         <strong>Open source contributor</strong> and former board member of Forged Alliance Forever, 
@@ -88,12 +84,17 @@ description: 'Experienced ICT Technician specialising in educational technology,
     <h2><i class="fas fa-briefcase icon-header"></i> Professional Experience</h2>
       <div class="grid">
         <div class="card">
+          <h3>Neat Technology – Technical Support Engineer (Escalations)</h3>
+          <p><em>June 2026 – Present</em></p>
+          <p>Technical support and escalation handling.</p>
+        </div>
+        <div class="card">
           <h3>REAch2 – IT Cluster Technician</h3>
-          <p><em>October 2024 – Present</em></p>
+          <p><em>October 2024 – May 2026</em></p>
           <ul>
-            <li>Deliver onsite IT support across a cluster of schools</li>
-            <li>Provide remote assistance via the trust-wide helpdesk</li>
-            <li>Troubleshoot hardware, software, and network issues</li>
+            <li>Delivered onsite IT support across a cluster of schools</li>
+            <li>Provided remote assistance via the trust-wide helpdesk</li>
+            <li>Troubleshot hardware, software, and network issues</li>
           </ul>
         </div>
         <div class="card">
@@ -129,23 +130,23 @@ description: 'Experienced ICT Technician specialising in educational technology,
         <div class="skills-list">
           <div class="skill-item">
             <span class="skill-name">Windows Server Administration</span>
-            <div class="skill-level expert"></div>
+            
           </div>
           <div class="skill-item">
             <span class="skill-name">Active Directory Management</span>
-            <div class="skill-level expert"></div>
+            
           </div>
           <div class="skill-item">
             <span class="skill-name">Proxmox Virtualization</span>
-            <div class="skill-level advanced"></div>
+            
           </div>
           <div class="skill-item">
             <span class="skill-name">TrueNAS / Network Storage</span>
-            <div class="skill-level advanced"></div>
+            
           </div>
           <div class="skill-item">
             <span class="skill-name">DNS & Network Configuration</span>
-            <div class="skill-level advanced"></div>
+            
           </div>
         </div>
       </div>
@@ -155,23 +156,23 @@ description: 'Experienced ICT Technician specialising in educational technology,
         <div class="skills-list">
           <div class="skill-item">
             <span class="skill-name">HTML5 / CSS3</span>
-            <div class="skill-level expert"></div>
+            
           </div>
           <div class="skill-item">
             <span class="skill-name">JavaScript</span>
-            <div class="skill-level advanced"></div>
+            
           </div>
           <div class="skill-item">
             <span class="skill-name">Jekyll / Static Site Generators</span>
-            <div class="skill-level advanced"></div>
+            
           </div>
           <div class="skill-item">
             <span class="skill-name">PowerShell Scripting</span>
-            <div class="skill-level intermediate"></div>
+            
           </div>
           <div class="skill-item">
             <span class="skill-name">C# / .NET Framework</span>
-            <div class="skill-level intermediate"></div>
+            
           </div>
         </div>
       </div>
@@ -181,23 +182,23 @@ description: 'Experienced ICT Technician specialising in educational technology,
         <div class="skills-list">
           <div class="skill-item">
             <span class="skill-name">Git / GitHub</span>
-            <div class="skill-level expert"></div>
+            
           </div>
           <div class="skill-item">
             <span class="skill-name">Nginx Proxy Manager</span>
-            <div class="skill-level advanced"></div>
+            
           </div>
           <div class="skill-item">
             <span class="skill-name">Pi-hole DNS Management</span>
-            <div class="skill-level advanced"></div>
+            
           </div>
           <div class="skill-item">
             <span class="skill-name">Plex Media Server</span>
-            <div class="skill-level advanced"></div>
+            
           </div>
           <div class="skill-item">
             <span class="skill-name">Visual Studio Code</span>
-            <div class="skill-level expert"></div>
+            
           </div>
         </div>
       </div>
@@ -207,23 +208,23 @@ description: 'Experienced ICT Technician specialising in educational technology,
         <div class="skills-list">
           <div class="skill-item">
             <span class="skill-name">Classroom Technology Integration</span>
-            <div class="skill-level expert"></div>
+            
           </div>
           <div class="skill-item">
             <span class="skill-name">Device Management (MDM)</span>
-            <div class="skill-level advanced"></div>
+            
           </div>
           <div class="skill-item">
             <span class="skill-name">Wi-Fi Network Design</span>
-            <div class="skill-level advanced"></div>
+            
           </div>
           <div class="skill-item">
             <span class="skill-name">Staff Technology Training</span>
-            <div class="skill-level expert"></div>
+            
           </div>
           <div class="skill-item">
             <span class="skill-name">Educational Software Support</span>
-            <div class="skill-level expert"></div>
+            
           </div>
         </div>
       </div>
@@ -248,156 +249,13 @@ description: 'Experienced ICT Technician specialising in educational technology,
   </div>
 </section>
 
-<!-- Key Projects & Portfolio -->
 <section class="section cv-projects" id="projects">
   <div class="container">
-    <h2><i class="fas fa-folder-open icon-header"></i> Key Projects & Portfolio</h2>
-      <div class="grid">
-        <div class="card">
-          <h3><i class="fas fa-bullseye"></i> FAF Patchnotes Site</h3>
-          <p>A clean, modern platform to present game balance updates for the FAForever community.</p>
-          <ul>
-            <li><i class="fas fa-puzzle-piece"></i> Static version live and stable</li>
-            <li><i class="fas fa-paint-brush"></i> Transitioning to a Jekyll-based UI</li>
-            <li><i class="fas fa-chart-line"></i> Enhances communication and accessibility for patch notes</li>
-          </ul>
-          <a href="https://github.com/MrRowey/FAF-Patchnotes-Site" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-        </div>
-
-        <div class="card">
-          <h3><i class="fas fa-newspaper"></i> FAF News Publisher (WPF)</h3>
-          <p>A Windows desktop app to streamline news publishing for the FAF community.</p>
-          <ul>
-            <li><i class="fas fa-tools"></i> Built with WPF and C# for responsive design</li>
-            <li><i class="fas fa-file-alt"></i> Supported Markdown export for publishing</li>
-            <li><i class="fas fa-lightbulb"></i> Helped improve UX understanding and C# workflows</li>
-          </ul>
-          <a href="https://github.com/MrRowey/FAF-News-Publisher-WPF" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-        </div>
-
-        <div class="card">
-          <h3><i class="fas fa-wrench"></i> Compact Proxmox Configuration</h3>
-          <p>A lightweight and efficient virtualisation solution for home use.</p>
-          <ul>
-            <li><i class="fas fa-desktop"></i> Installed on a compact, low-resource system</li>
-            <li><i class="fas fa-rocket"></i> Optimised for performance on limited hardware</li>
-            <li><i class="fas fa-book"></i> Simplified home virtualisation and experimentation</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3><i class="fas fa-globe"></i> Local URLs with Nginx Proxy Manager</h3>
-          <p>Streamlined local service access with easy-to-remember URLs.</p>
-          <ul>
-            <li><i class="fas fa-cogs"></i> Configured Nginx Proxy Manager on Proxmox</li>
-            <li><i class="fas fa-link"></i> Created local DNS-style shortcuts for home lab services</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3><i class="fas fa-shield-alt"></i> Pi-hole DNS Management</h3>
-          <p>Smart DNS and ad-blocking solution to secure and speed up browsing.</p>
-          <ul>
-            <li><i class="fas fa-tools"></i> Deployed Pi-hole for home DNS</li>
-            <li><i class="fas fa-shield-virus"></i> Blocked unwanted content across all devices</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3><i class="fas fa-database"></i> TrueNAS Core Server</h3>
-          <p>Custom-built NAS server for secure and performant home storage.</p>
-          <ul>
-            <li><i class="fas fa-archive"></i> Reliable data backup and media archiving</li>
-            <li><i class="fas fa-lock"></i> Managed user access and high-performance read/write</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3><i class="fas fa-images"></i> Home Photo & Video Server</h3>
-          <p>Centralised family media storage with cross-device access.</p>
-          <ul>
-            <li><i class="fas fa-folder-open"></i> Indexed and organised family albums</li>
-            <li><i class="fas fa-mobile-alt"></i> Accessed via mobile, tablet, and desktop</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3><i class="fas fa-film"></i> Plex Media Server Integration</h3>
-          <p>Streaming server powered by TrueNAS for movies and shows.</p>
-          <ul>
-            <li><i class="fas fa-video"></i> Smooth multi-device streaming</li>
-            <li><i class="fas fa-lock"></i> Secure access and high-quality playback</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3><i class="fas fa-server"></i> Windows File Server</h3>
-          <p>Secure and organised file sharing setup for home network.</p>
-          <ul>
-            <li><i class="fas fa-sync-alt"></i> Controlled user access</li>
-            <li><i class="fas fa-folder"></i> Clean file structure and sharing protocols</li>
-          </ul>
-        </div>
-      </div>
+    <h2>Selected projects</h2>
+    <div class="grid portfolio-grid">
+      {% for project in site.data.projects %}{% include project-card.html project=project %}{% endfor %}
     </div>
-  </section>
-
-<!-- Additional Information -->
-<section class="section cv-additional" id="additional">
-  <div class="container">
-    
-    <div class="additional-grid">
-      
-      <div class="additional-section">
-        <h2><i class="fas fa-heart icon-header"></i> Personal Interests</h2>
-        <div class="interests-list">
-          <div class="interest-item">
-            <i class="fas fa-microchip"></i>
-            <div>
-              <h4>Emerging Technologies</h4>
-              <p>Staying current with developments in AI, cloud computing, and educational technology trends</p>
-            </div>
-          </div>
-          <div class="interest-item">
-            <i class="fas fa-cubes"></i>
-            <div>
-              <h4>Creative Building</h4>
-              <p>Enjoy hands-on construction projects, from Lego architecture to home lab hardware builds</p>
-            </div>
-          </div>
-          <div class="interest-item">
-            <i class="fas fa-hiking"></i>
-            <div>
-              <h4>Family Adventures</h4>
-              <p>Quality time with family through outdoor activities, nature walks, and exploring new places</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="additional-section">
-        <h2><i class="fas fa-info-circle icon-header"></i> Additional Information</h2>
-        <div class="additional-info">
-          <div class="info-item">
-            <i class="fas fa-car"></i>
-            <span><strong>Driving License:</strong> Full UK driving license</span>
-          </div>
-          <div class="info-item">
-            <i class="fas fa-passport"></i>
-            <span><strong>Work Authorization:</strong> Fully eligible to work in the UK</span>
-          </div>
-          <div class="info-item">
-            <i class="fas fa-map-marker-alt"></i>
-            <span><strong>Location:</strong> Willing to travel within reasonable distance for work</span>
-          </div>
-          <div class="info-item">
-            <i class="fas fa-language"></i>
-            <span><strong>Languages:</strong> English (Native)</span>
-          </div>
-        </div>
-      </div>
-      
-    </div>
+    <p><a href="{{ '/projects/' | relative_url }}">More about my projects</a></p>
   </div>
 </section>
 
@@ -405,21 +263,18 @@ description: 'Experienced ICT Technician specialising in educational technology,
 <section class="section cv-footer">
   <div class="container">
     <div class="cv-cta">
-      <h2>Ready to Discuss Opportunities?</h2>
+      <h2>Connect with me</h2>
       <p>
-        I'm passionate about leveraging technology to enhance educational outcomes and would welcome 
-        the opportunity to discuss how my skills and experience can benefit your organization.
+        For professional networking and project discussions, connect with me on LinkedIn or GitHub.
       </p>
       <div class="cv-cta-buttons">
-        <a href="/contact" class="btn btn-primary">
+        <a href="/contact.html" class="btn btn-primary">
           <i class="fas fa-envelope"></i> Get In Touch
         </a>
           <a href="https://github.com/MrRowey" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
           <i class="fab fa-github"></i> View My Work
         </a>
-        <a href="#" class="btn btn-outline print-button">
-          <i class="fas fa-download"></i> Download CV
-        </a>
+        <button type="button" class="btn btn-outline print-button" hidden>Print / Save as PDF</button>
       </div>
     </div>
   </div>

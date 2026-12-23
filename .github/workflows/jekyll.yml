@@ -23,3 +23,10 @@ jobs:
 
       - name: Build Jekyll site
         run: bundle exec jekyll build --strict_front_matter
+
+      - name: Check JavaScript syntax
+        run: |
+          for file in assets/js/*.js; do node --check "$file" || exit 1; done
+
+      - name: Validate generated pages and local links
+        run: python3 scripts/check_site.py _site
