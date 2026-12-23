@@ -33,3 +33,4 @@ Locally: JavaScript syntax and YAML parsing. The GitHub workflow builds with str
 - Promoted verified public repositories Little Heroes Village, MeetingBuddy and StoryBot; kept older FAF contributions as history without repository links that could not be retrieved.
 - Improved homepage scanability with a distinct AstraCore section, grouped skills and compact credentials; moved CV experience above education and added anchored navigation.
 - Added a generated-site artifact to pull requests for browser review without publishing.
+- Added a dependency-free browser smoke test on the GitHub runner: narrow/mobile and desktop widths, primary navigation visibility, hero image loading, theme switching and persistence. PR screenshots are available as a separate temporary Actions artifact.
