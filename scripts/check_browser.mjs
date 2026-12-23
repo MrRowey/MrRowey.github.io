@@ -66,6 +66,8 @@ try {
   }
   await mkdir(output, { recursive: true });
   await call('Page.enable');
+  await call('Page.bringToFront');
+  await call('Emulation.setFocusEmulationEnabled', { enabled: true });
   await call('Runtime.enable');
   await call('Network.enable');
   const routes = ['/', '/projects/', '/cv.html', '/blog.html', '/contact.html', '/404.html'];
@@ -101,7 +103,7 @@ try {
     link.focus({preventScroll: true});
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const rect = link.getBoundingClientRect();
-    const result = { hidden: initial <= 0, visible: rect.top >= 0 && rect.bottom <= innerHeight, focused: document.activeElement === link, initial, top: rect.top, bottom: rect.bottom };
+    const result = { hidden: initial <= 0, visible: rect.top >= 0 && rect.bottom <= innerHeight, focused: document.activeElement === link, documentFocused: document.hasFocus(), matchesFocus: link.matches(':focus'), initial, top: rect.top, bottom: rect.bottom };
     link.blur();
     return result;
   })()`);
