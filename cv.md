@@ -26,7 +26,9 @@ description: 'Technical support engineer with experience in escalations, educati
 </section>
 
 <!-- Professional Summary -->
-<section class="section cv-summary">
+<nav class="cv-jump container" aria-label="CV sections"><a href="#summary">Summary</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Projects</a></nav>
+
+<section class="section cv-summary" id="summary">
   <div class="container">
     <h2><i class="fas fa-user-tie icon-header"></i> Professional Summary</h2>
     <div class="summary-content">
@@ -51,32 +53,6 @@ description: 'Technical support engineer with experience in escalations, educati
     </div>
   </div>
 </section>
-
-  <!-- Education Section -->
-  <section class="section" id="education">
-    <div class="container">
-      <h2><i class="fas fa-graduation-cap icon-header"></i>Education</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>University of Derby</h3>
-          <p><em>BSc Computing and Information Technology</em></p>
-          <p><strong>September 2023 – October 2024</strong></p>
-          <ul>
-            <li>Achieved a 2:1 classification</li>
-            <li>Focused on web development and networking</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Shrewsbury Colleges Group</h3>
-          <p><em>Higher National Diploma in Computing</em></p>
-          <p><strong>September 2021 – July 2023</strong></p>
-          <ul>
-            <li>Focused on application and game development</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 
 <!-- Professional Experience -->
 <section class="section cv-experience" id="experience">
@@ -112,6 +88,32 @@ description: 'Technical support engineer with experience in escalations, educati
             <li>Contributed to gameplay improvements and web features</li>
             <li>Collaborated with a global open-source team</li>
             <li>Balanced front-end tasks with game logic and UX enhancements</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section class="section" id="education">
+    <div class="container">
+      <h2><i class="fas fa-graduation-cap icon-header"></i>Education</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>University of Derby</h3>
+          <p><em>BSc Computing and Information Technology</em></p>
+          <p><strong>September 2023 – October 2024</strong></p>
+          <ul>
+            <li>Achieved a 2:1 classification</li>
+            <li>Focused on web development and networking</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Shrewsbury Colleges Group</h3>
+          <p><em>Higher National Diploma in Computing</em></p>
+          <p><strong>September 2021 – July 2023</strong></p>
+          <ul>
+            <li>Focused on application and game development</li>
           </ul>
         </div>
       </div>
@@ -253,7 +255,8 @@ description: 'Technical support engineer with experience in escalations, educati
   <div class="container">
     <h2>Selected projects</h2>
     <div class="grid portfolio-grid">
-      {% for project in site.data.projects %}{% include project-card.html project=project %}{% endfor %}
+      {% assign featured = site.data.projects | where: 'featured', true %}
+      {% for project in featured %}{% include project-card.html project=project %}{% endfor %}
     </div>
     <p><a href="{{ '/projects/' | relative_url }}">More about my projects</a></p>
   </div>

@@ -25,3 +25,12 @@ Locally: JavaScript syntax and YAML parsing. The GitHub workflow builds with str
 - Confirm existing Pages deployment settings and HTTPS; the workflow does not change deployment configuration.
 - Third-party Font Awesome remains for legacy CV and article icons. Consider localising or removing it in a future pass.
 - Audit external link health, Lighthouse performance and screen-reader behaviour after deployment.
+
+## UI/UX refinement
+
+- Reworked hero, typography, shared navigation, buttons, spacing and surfaces around a midnight-blue engineering identity that aligns with the public GitHub profile.
+- Introduced an illustrative (not a photograph of the author's actual equipment) compressed WebP hero image.
+- Promoted verified public repositories Little Heroes Village, MeetingBuddy and StoryBot; kept older FAF contributions as history without repository links that could not be retrieved.
+- Improved homepage scanability with a distinct AstraCore section, grouped skills and compact credentials; moved CV experience above education and added anchored navigation.
+- Added a generated-site artifact to pull requests for browser review without publishing.
+- Added a dependency-free browser smoke test on the GitHub runner: narrow/mobile and desktop widths, primary navigation visibility, hero image loading, theme switching and persistence. PR screenshots are available as a separate temporary Actions artifact.
