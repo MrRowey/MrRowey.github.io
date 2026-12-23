@@ -1,0 +1,18 @@
+- name: Little Heroes Village
+  type: Personal software
+  description: A local-first family rewards application with parent-managed chores, child-friendly profiles and a points-based rewards system.
+  stack: [Web application, Self-hosted]
+  url: https://github.com/MrRowey/Little-Heroes-Village
+  featured: true
+- name: FAF Patchnotes Site
+  type: Open source contribution
+  description: A graphical balance changelog for the Forged Alliance Forever community. Retired from production in 2024 when patch notes moved to an automated process.
+  stack: [Web development, Jekyll]
+  url: https://github.com/MrRowey/FAF-Patchnotes-Site
+  featured: true
+- name: FAF News Publisher
+  type: Archived experiment
+  description: A Windows desktop prototype that simplified publishing news for non-technical contributors. Explored OAuth and desktop application development.
+  stack: [C#, WPF, OAuth]
+  url: https://github.com/MrRowey/FAF-News-Publisher-WPF
+  featured: true

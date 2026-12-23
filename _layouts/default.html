@@ -1,112 +1,15 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: 'en-GB' }}" data-theme="{{ page.theme | default: 'light' }}">
+<html lang="{{ site.lang | default: 'en-GB' }}">
   <head>
     {% include head.html %}
   </head>
-  
-  <body class="{% if page.layout %}layout-{{ page.layout }}{% endif %} {% if page.url == '/' %}home-page{% endif %}">
-    
-    <!-- Skip Navigation Link for Accessibility -->
+  <body id="top" class="{% if page.layout %}layout-{{ page.layout }}{% endif %}{% if page.url == '/' %} home-page{% endif %}">
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    
-    <!-- Site Header with Navigation -->
     {% include nav.html %}
-    
-    <!-- Page Progress Indicator -->
-    <div class="progress-container">
-      <div class="progress-bar" id="progressBar"></div>
-    </div>
-    
-    <!-- Main Content Area -->
-    <main id="main-content" class="main-content" role="main">
-      
-      <!-- Page Header (if specified) -->
-      {% if page.show_header != false %}
-        {% unless page.url == '/' %}
-          <div class="page-header">
-            <div class="container">
-              {% if page.breadcrumbs != false %}
-                <nav aria-label="Breadcrumb" class="breadcrumb-nav">
-                  <ol class="breadcrumb">
-                    <li>
-                      <a href="/" aria-label="Home">
-                        <i class="fas fa-home"></i>
-                        <span class="sr-only">Home</span>
-                      </a>
-                    </li>
-                    {% assign url_parts = page.url | split: '/' %}
-                    {% assign current_path = '' %}
-                    {% for part in url_parts %}
-                      {% unless forloop.first %}
-                        {% assign current_path = current_path | append: '/' | append: part %}
-                        <li>
-                          {% if forloop.last %}
-                            <span aria-current="page">{{ page.title | default: part | replace: '-', ' ' | replace: '.html', '' | capitalize }}</span>
-                          {% else %}
-                            <a href="{{ current_path }}">{{ part | replace: '-', ' ' | capitalize }}</a>
-                          {% endif %}
-                        </li>
-                      {% endunless %}
-                    {% endfor %}
-                  </ol>
-                </nav>
-              {% endif %}
-              
-              {% if page.title and page.url != '/' %}
-                <div class="page-title-section">
-                  <h1 class="page-title">{{ page.title }}</h1>
-                  {% if page.description %}
-                    <p class="page-description">{{ page.description }}</p>
-                  {% endif %}
-                  
-                  {% if page.layout == 'post' %}
-                    <div class="post-meta">
-                      <time datetime="{{ page.date | date_to_xmlschema }}" class="post-date">
-                        <i class="fas fa-calendar-alt"></i>
-                        {{ page.date | date: "%B %d, %Y" }}
-                      </time>
-                      {% if page.author %}
-                        <span class="post-author">
-                          <i class="fas fa-user"></i>
-                          {{ page.author }}
-                        </span>
-                      {% endif %}
-                      {% if page.reading_time %}
-                        <span class="reading-time">
-                          <i class="fas fa-clock"></i>
-                          {{ page.reading_time }} min read
-                        </span>
-                      {% endif %}
-                      {% if page.tags %}
-                        <div class="post-tags">
-                          {% for tag in page.tags %}
-                            <span class="tag">{{ tag }}</span>
-                          {% endfor %}
-                        </div>
-                      {% endif %}
-                    </div>
-                  {% endif %}
-                </div>
-              {% endif %}
-            </div>
-          </div>
-        {% endunless %}
-      {% endif %}
-      
-      <!-- Main Content Container -->
-      <div class="content-wrapper">
-        {{ content }}
-      </div>
-      
+    <main id="main-content" class="main-content" tabindex="-1">
+      {{ content }}
     </main>
-    
-    <!-- Site Footer -->
     {% include footer.html %}
-    
-    <!-- Scroll to Top Button (Global) -->
-    <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top" title="Back to top">
-      <i class="fas fa-chevron-up"></i>
-    </button>
-    
+    <button type="button" id="scrollToTop" class="scroll-to-top" aria-label="Back to top" hidden>↑</button>
   </body>
 </html>

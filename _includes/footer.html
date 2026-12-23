@@ -1,142 +1,16 @@
 <footer class="footer">
-  <div class="footer-wave"></div>
-  
-  <div class="footer-content">
-    <div class="footer-main">
-      
-      <!-- Footer Brand -->
-      <div class="footer-brand">
-        <h3>Josh Rowey</h3>
-        <p class="footer-tagline">Primary School ICT Technician | Tech Enthusiast | Open Source Contributor</p>
-        <p class="footer-description">
-          Passionate about using technology to enhance educational outcomes and empower both students and teachers.
-        </p>
-      </div>
-      
-      <!-- Quick Links -->
-      <div class="footer-links">
-        <h4>Quick Links</h4>
-        <nav class="footer-nav">
-          <a href="/">Home</a>
-          <a href="/#about">About</a>
-          <a href="/#projects">Projects</a>
-          <a href="/blog">Blog</a>
-          <a href="/cv">CV</a>
-          <a href="/contact">Contact</a>
-        </nav>
-      </div>
-      
-      <!-- Services -->
-      <div class="footer-services">
-        <h4>Services</h4>
-        <ul>
-          <li>Educational Technology Support</li>
-          <li>Open Source Development</li>
-          <li>Home Lab Setup Guidance</li>
-          <li>Staff Technology Training</li>
-        </ul>
-      </div>
-      
-      <!-- Contact Info -->
-      <div class="footer-contact">
-        <h4>Get In Touch</h4>
-        <div class="contact-info">
-          <div class="contact-item">
-            <i class="fas fa-envelope"></i>
-            <a href="https://github.com/MrRowey">Contact via GitHub</a>
-          </div>
-          <div class="contact-item">
-            <i class="fas fa-map-marker-alt"></i>
-            <span>United Kingdom</span>
-          </div>
-          <div class="contact-item">
-            <i class="fas fa-clock"></i>
-            <span>Response within 24-48 hours</span>
-          </div>
-        </div>
-      </div>
-      
+  <div class="container portfolio-footer">
+    <div>
+      <strong>{{ site.title }}</strong>
+      <p>Technical support · Open source · Home lab</p>
+      <small>&copy; {{ 'now' | date: '%Y' }} {{ site.title }}</small>
     </div>
-    
-    <!-- Social & Newsletter -->
-    <div class="footer-social-section">
-      <div class="social-container">
-        <h4>Follow My Journey</h4>
-        <p>Stay updated with my latest projects and insights</p>
-        
-        <div class="social-links">
-          <a href="https://www.linkedin.com/in/josh-row-938394255/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn - Professional Updates">
-            <i class="fab fa-linkedin-in"></i>
-            <span>LinkedIn</span>
-          </a>
-          <a href="https://github.com/MrRowey" target="_blank" rel="noopener noreferrer" aria-label="GitHub - Open Source Projects">
-            <i class="fab fa-github"></i>
-            <span>GitHub</span>
-          </a>
-          <a href="/feed.xml" aria-label="RSS Feed - Blog Updates">
-            <i class="fas fa-rss"></i>
-            <span>RSS Feed</span>
-          </a>
-        </div>
-      </div>
-      
-      <!-- Newsletter Signup -->
-      <div class="newsletter-container">
-        <h4>Stay Connected</h4>
-        <p>Get notified about new blog posts and projects</p>
-        <div class="newsletter-form">
-          <p class="newsletter-note">
-            <em>Newsletter coming soon! For now, follow me on GitHub or subscribe to the RSS feed.</em>
-          </p>
-          <div class="newsletter-buttons">
-          <a href="https://github.com/MrRowey" class="btn-newsletter" target="_blank" rel="noopener noreferrer">
-              <i class="fab fa-github"></i> Follow on GitHub
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-    
+    <nav aria-label="Footer navigation" class="footer-nav">
+      <a href="{{ '/cv.html' | relative_url }}">CV</a>
+      <a href="https://github.com/MrRowey">GitHub</a>
+      <a href="https://www.linkedin.com/in/josh-row-938394255/">LinkedIn</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      <a href="{{ '/contact.html' | relative_url }}">Contact</a>
+    </nav>
   </div>
-  
-  <!-- Footer Bottom -->
-  <div class="footer-bottom">
-    <div class="footer-bottom-content">
-      
-      <div class="footer-copyright">
-        <p>&copy; {{ 'now' | date: "%Y" }} Josh Rowey. All rights reserved.</p>
-        <p class="footer-tech">Built with <i class="fas fa-heart"></i> using Jekyll & GitHub Pages</p>
-      </div>
-      
-      <div class="footer-meta">
-        <div class="footer-badges">
-          <span class="badge">
-            <i class="fas fa-graduation-cap"></i>
-            BSc Computing & IT
-          </span>
-          <span class="badge">
-            <i class="fas fa-certificate"></i>
-            Cisco Certified
-          </span>
-          <span class="badge">
-            <i class="fas fa-code-branch"></i>
-            Open Source Contributor
-          </span>
-        </div>
-        
-        <div class="footer-actions">
-          <a href="#top" class="back-to-top" aria-label="Back to top">
-            <i class="fas fa-chevron-up"></i>
-          </a>
-        </div>
-      </div>
-      
-    </div>
-  </div>
-  
 </footer>
-<!-- Back to Top Button (Fixed Position) -->
-<button id="backToTopBtn" class="back-to-top-btn" aria-label="Back to top" title="Back to top">
-  <i class="fas fa-arrow-up"></i>
-</button>
-

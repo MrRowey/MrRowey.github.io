@@ -20,7 +20,10 @@
       item.appendChild(link);
       list.appendChild(item);
     });
-    containers.forEach(container => container.replaceChildren(list.cloneNode(true)));
+    containers.forEach(container => {
+      container.replaceChildren(list.cloneNode(true));
+      container.parentElement.hidden = false;
+    });
   };
 
   const bindCopyButtons = () => {

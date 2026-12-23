@@ -1,7 +1,8 @@
 # Site Information
 title: "Josh Rowey"
-description: "Primary School ICT Technician | Tech Enthusiast | Open Source Contributor"
+description: "Technical Support Engineer | Open Source Contributor | Home Lab Enthusiast"
 author: "Josh Rowey"
+author_bio: "Technical support engineer, open source contributor and home lab enthusiast based in the UK."
 email: ""
 baseurl: ""  # Leave this empty if this is the root of the site
 url: "https://mrrowey.github.io"
@@ -22,7 +23,7 @@ plugins:
 # Social Media & Contact
 social:
   github: MrRowey
-  linkedin: # Add your LinkedIn username
+  linkedin: josh-row-938394255
   twitter: # Add your Twitter handle
   email:
 
@@ -72,6 +73,8 @@ exclude:
   - assets/css/base/
   - assets/css/components/
   - assets/css/layout/
+  - scripts/
+  - AUDIT.md
 
 # Include files in processing (if needed)
 include:
@@ -85,16 +88,18 @@ github: [metadata]
 navigation:
   - title: Home
     url: /
+  - title: Projects
+    url: /projects/
   - title: Blog
-    url: /blog
+    url: /blog.html
   - title: CV
-    url: /cv
+    url: /cv.html
   - title: Contact
-    url: /contact
+    url: /contact.html
 
 # Footer settings
 footer:
-  copyright: "© 2025 Josh Rowey. All rights reserved."
+  copyright: "Josh Rowey"
   show_social: true
   show_rss: true
 
