@@ -80,13 +80,31 @@ try {
       const result = await evaluate(`(() => ({ width: document.documentElement.clientWidth, actual: document.documentElement.scrollWidth, heading: !!document.querySelector('main h1'), links: [...document.querySelectorAll('.nav-list a')].every(a => a.getBoundingClientRect().width > 0), image: !document.querySelector('.hero-visual img') || document.querySelector('.hero-visual img').naturalWidth > 0 }))()`);
       if (result.actual > result.width + 1 || !result.heading || !result.links || !result.image) throw new Error(`${width}px ${route}: ${JSON.stringify(result)}`);
       console.log(`PASS ${width}px ${route}`);
-      if (route === '/' && width !== 320) await screenshot('home-' + width + '-light');
+      if (route === '/' && width !== 320) {
+        await screenshot('home-' + width + '-light');
+        if (width === 1440) {
+          for (const section of ['projects', 'homelab', 'about', 'certifications', 'testimonials']) {
+            await evaluate(`document.getElementById('${section}').scrollIntoView({block: 'start'}); true`);
+            await screenshot('home-section-' + section);
+          }
+        }
+      }
       if (route === '/cv.html' && width === 1440) await screenshot('cv-desktop');
       if (route === '/projects/' && width === 1440) await screenshot('projects-desktop');
     }
   }
   await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
   await navigate('/');
+  const skip = await evaluate(`(() => {
+    const link = document.querySelector('.skip-link');
+    const hidden = link.getBoundingClientRect().bottom <= 0;
+    link.focus();
+    const visible = link.getBoundingClientRect().top >= 0;
+    link.blur();
+    return [hidden, visible];
+  })()`);
+  if (!skip.every(Boolean)) throw new Error('Skip link visibility did not behave as expected');
+  console.log('PASS skip link visibility and focus');
   const theme = await evaluate(`(() => { const button = document.getElementById('themeToggle'); button.click(); return [document.documentElement.dataset.theme, button.getAttribute('aria-pressed'), localStorage.getItem('theme')]; })()`);
   if (theme.join(',') !== 'dark,true,dark') throw new Error('Theme toggle did not select dark mode');
   await navigate('/projects/');

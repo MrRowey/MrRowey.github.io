@@ -5,7 +5,7 @@
   url: https://github.com/MrRowey/Little-Heroes-Village
   featured: true
   accent: green
-  icon: castle
+  icon: chess-rook
 - name: MeetingBuddy
   type: Desktop productivity
   description: A Windows companion for meeting schedules, reminders, calendar imports and optional Stream Deck integration.

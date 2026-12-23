@@ -296,3 +296,19 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link-color); ou
   .section { padding-block: .65rem; }
   .card, .skill-category { box-shadow: none; break-inside: avoid; }
 }
+
+/* Final refinements from the rendered browser review. */
+.skip-link {
+  position: fixed; top: .5rem; left: .5rem;
+  transform: translateY(calc(-100% - 1rem)); z-index: 2000;
+  color: #fff; background: #165fbd;
+}
+.skip-link:focus { top: .5rem; transform: none; }
+.site-header .nav-link { border: 1px solid transparent; }
+.site-header .nav-link.active { border-color: var(--card-border); }
+.portfolio-hero { padding-block: clamp(2.75rem, 5vw, 4.25rem); }
+.portfolio-hero h1 { font-size: clamp(2.8rem, 5.4vw, 4.4rem); }
+.home-page #projects { padding-top: clamp(2.5rem, 4vw, 3.5rem); }
+.strengths-list { list-style: none; margin-left: 0; padding-left: 0; }
+.strengths-list li i { margin-right: .35rem; }
+@media print { .skip-link { display: none !important; } }
