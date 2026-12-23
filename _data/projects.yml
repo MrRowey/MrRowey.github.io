@@ -1,18 +1,38 @@
 - name: Little Heroes Village
-  type: Personal software
-  description: A local-first family rewards application with parent-managed chores, child-friendly profiles and a points-based rewards system.
-  stack: [Web application, Self-hosted]
+  type: Family software
+  description: A local-first family rewards platform with parent-managed chores, child-friendly profiles, avatars and achievements.
+  stack: [Next.js, TypeScript, PostgreSQL, Docker]
   url: https://github.com/MrRowey/Little-Heroes-Village
   featured: true
+  accent: green
+  icon: castle
+- name: MeetingBuddy
+  type: Desktop productivity
+  description: A Windows companion for meeting schedules, reminders, calendar imports and optional Stream Deck integration.
+  stack: [Windows, Desktop app]
+  url: https://github.com/MrRowey/MeetingBuddy
+  featured: true
+  accent: blue
+  icon: calendar-days
+- name: StoryBot
+  type: Personal software
+  description: A child-friendly, self-hosted story creator with AI integration, designed for personalised storytelling.
+  stack: [Self-hosted, AI]
+  url: https://github.com/MrRowey/StoryBot
+  featured: true
+  accent: purple
+  icon: book-open
 - name: FAF Patchnotes Site
-  type: Open source contribution
+  type: Past open source work
   description: A graphical balance changelog for the Forged Alliance Forever community. Retired from production in 2024 when patch notes moved to an automated process.
   stack: [Web development, Jekyll]
-  url: https://github.com/MrRowey/FAF-Patchnotes-Site
-  featured: true
+  featured: false
+  accent: amber
+  icon: code-branch
 - name: FAF News Publisher
   type: Archived experiment
   description: A Windows desktop prototype that simplified publishing news for non-technical contributors. Explored OAuth and desktop application development.
   stack: [C#, WPF, OAuth]
-  url: https://github.com/MrRowey/FAF-News-Publisher-WPF
-  featured: true
+  featured: false
+  accent: blue
+  icon: newspaper
