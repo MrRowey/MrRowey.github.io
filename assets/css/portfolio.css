@@ -299,8 +299,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--link-color); ou
 
 /* Final refinements from the rendered browser review. */
 .skip-link {
-  position: fixed; top: .5rem; left: .5rem;
-  transform: translateY(calc(-100% - 1rem)); z-index: 2000;
+  position: fixed; top: -100px; left: .5rem;
+  transform: none; z-index: 2000; transition: none !important;
   color: #fff; background: #165fbd;
 }
 .skip-link:focus { top: .5rem; transform: none; }

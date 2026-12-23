@@ -95,15 +95,17 @@ try {
   }
   await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
   await navigate('/');
-  const skip = await evaluate(`(() => {
+  const skip = await evaluate(`(async () => {
     const link = document.querySelector('.skip-link');
-    const hidden = link.getBoundingClientRect().bottom <= 0;
-    link.focus();
-    const visible = link.getBoundingClientRect().top >= 0;
+    const initial = link.getBoundingClientRect().bottom;
+    link.focus({preventScroll: true});
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const rect = link.getBoundingClientRect();
+    const result = { hidden: initial <= 0, visible: rect.top >= 0 && rect.bottom <= innerHeight, focused: document.activeElement === link, initial, top: rect.top, bottom: rect.bottom };
     link.blur();
-    return [hidden, visible];
+    return result;
   })()`);
-  if (!skip.every(Boolean)) throw new Error('Skip link visibility did not behave as expected');
+  if (!skip.hidden || !skip.visible || !skip.focused) throw new Error('Skip link visibility did not behave as expected: ' + JSON.stringify(skip));
   console.log('PASS skip link visibility and focus');
   const theme = await evaluate(`(() => { const button = document.getElementById('themeToggle'); button.click(); return [document.documentElement.dataset.theme, button.getAttribute('aria-pressed'), localStorage.getItem('theme')]; })()`);
   if (theme.join(',') !== 'dark,true,dark') throw new Error('Theme toggle did not select dark mode');
