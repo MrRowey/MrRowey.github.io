@@ -30,3 +30,11 @@ jobs:
 
       - name: Validate generated pages and local links
         run: python3 scripts/check_site.py _site
+
+      - name: Upload generated site preview
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-preview
+          path: _site/
+          retention-days: 7

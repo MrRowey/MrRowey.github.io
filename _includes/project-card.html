@@ -1,9 +1,14 @@
-<article class="card project-card">
-  <p class="project-type">{{ include.project.type | escape }}</p>
+<article class="card project-card project-{{ include.project.accent | default: 'blue' | escape }}">
+  <div class="project-top">
+    <span class="project-icon" aria-hidden="true"><i class="fa-solid fa-{{ include.project.icon | default: 'code' | escape }}"></i></span>
+    <span class="project-type">{{ include.project.type | escape }}</span>
+  </div>
   <h3>{{ include.project.name | escape }}</h3>
   <p>{{ include.project.description | escape }}</p>
   <ul class="project-stack" aria-label="Technologies">
     {% for tech in include.project.stack %}<li>{{ tech | escape }}</li>{% endfor %}
   </ul>
-  <a class="project-link" href="{{ include.project.url }}">View {{ include.project.name | escape }} on GitHub <span aria-hidden="true">↗</span></a>
+  {% if include.project.url %}
+    <a class="project-link" href="{{ include.project.url }}" aria-label="Explore {{ include.project.name | escape }} on GitHub">View repository <span aria-hidden="true">↗</span></a>
+  {% endif %}
 </article>
